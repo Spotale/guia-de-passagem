@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src https://jtzhxowmwhgnxkywakxj.supabase.co">
+<title>Guia de passagem</title>
+<style>
+:root{--tinta:#3d3a5c;--sub:#7d7a99;--lilas:#8b7fd6;--lilas-s:#efecfd;--rosa-s:#fdeef4;--menta:#5cc2a0;--menta-s:#e8f7f1;--pessego-s:#fff4e8;--linha:#eeecf6;--sombra:0 1px 2px rgba(80,70,140,.04),0 10px 30px -12px rgba(80,70,140,.16)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;color:var(--tinta);font-size:15px;line-height:1.65;min-height:100vh;
+background:radial-gradient(900px 500px at 0% 0%,#efeaff 0,transparent 60%),radial-gradient(800px 500px at 100% 10%,#ffeef5 0,transparent 60%),radial-gradient(900px 600px at 60% 100%,#e6f7f3 0,transparent 60%),#fbfaff;background-attachment:fixed}
+header{position:sticky;top:12px;z-index:5;max-width:1160px;margin:12px auto 0;width:calc(100% - 28px);background:rgba(255,255,255,.78);backdrop-filter:blur(14px);border:1px solid #fff;border-radius:22px;box-shadow:var(--sombra);padding:12px 20px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:650;letter-spacing:-.2px}
+.barra{flex:1;min-width:150px;height:10px;background:var(--lilas-s);border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#b3a6f0,#8fd8c0);transition:width .5s ease}
+#pct{font-size:13px;color:var(--sub)}
+#busca{padding:9px 16px;border:1px solid var(--linha);background:#fff;border-radius:99px;width:240px;max-width:100%;font:inherit;font-size:14px;color:var(--tinta);outline:0}
+#busca:focus,textarea:focus{border-color:#c3b9f3;box-shadow:0 0 0 4px var(--lilas-s)}
+.wrap{display:flex;max-width:1188px;margin:0 auto;gap:24px;padding:22px 14px 50px;align-items:flex-start}
+nav{width:228px;flex:none;position:sticky;top:104px;display:flex;flex-direction:column;gap:3px}
+nav button{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:0;background:none;padding:9px 16px;border-radius:99px;cursor:pointer;font:inherit;font-size:14px;color:var(--tinta);transition:background .2s,transform .2s}
+nav button:hover{background:#fff;transform:translateX(2px)}
+nav button.on{background:#fff;color:#5b4fb8;font-weight:600;box-shadow:var(--sombra)}
+nav button small{font-size:11px;background:var(--lilas-s);color:#6a5fc0;border-radius:99px;padding:0 8px}
+nav button small:empty{display:none}
+nav .sos{margin-top:12px;background:var(--rosa-s);color:#a8476f;font-weight:600;justify-content:center}
+nav .sos.on{background:#fbdfea;color:#963a61}
+main{flex:1;min-width:0}
+section{display:none}
+section.on{display:block;animation:surge .35s ease}
+@keyframes surge{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body.buscando section{display:block}
+h2{margin:4px 4px 16px;font-size:24px;font-weight:650;letter-spacing:-.4px}
+h3{margin:0 0 8px;font-size:16px;font-weight:650;color:#5b4fb8}
+.card{background:rgba(255,255,255,.9);border:1px solid #fff;border-radius:22px;box-shadow:var(--sombra);padding:20px 24px;margin-bottom:16px;overflow-x:auto}
+.aviso{background:var(--pessego-s);border-color:#ffe9d2}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--linha);padding:9px 10px;text-align:left;vertical-align:top;font-size:14px}
+tr:last-child td{border-bottom:0}
+th{color:var(--sub);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.5px}
+label.t{display:flex;gap:14px;padding:12px 14px;margin:4px -6px;border-radius:16px;cursor:pointer;align-items:flex-start;transition:background .2s}
+label.t:hover{background:#f7f5fe}
+label.t input{appearance:none;width:22px;height:22px;margin:1px 0 0;flex:none;border:2px solid #cfc8f2;border-radius:50%;background:#fff;cursor:pointer;display:grid;place-content:center;transition:.2s}
+label.t input:checked{background:var(--menta);border-color:var(--menta)}
+label.t input:checked::after{content:"✓";color:#fff;font-size:13px;font-weight:700}
+label.t input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #b3a6f0;outline-offset:2px}
+label.t:has(input:checked){background:var(--menta-s)}
+label.t:has(input:checked) span{color:var(--sub);text-decoration:line-through;text-decoration-color:#a8d9c8}
+.selo{display:inline-block;width:24px;height:24px;border-radius:50%;background:#f1eff9;text-align:center;line-height:24px;font-size:13px;color:transparent}
+.selo.ok{background:var(--menta);color:#fff}
+.status{font-weight:600;font-size:13px}
+details{border-radius:16px;padding:10px 14px;margin:4px -6px;transition:background .2s}
+details[open]{background:#f8f7fe}
+summary{cursor:pointer;font-weight:600}
+summary::marker{color:var(--lilas)}
+code{background:var(--lilas-s);color:#524799;border-radius:8px;padding:2px 7px;font-size:12.5px;word-break:break-word}
+.botao{border:0;background:var(--lilas-s);color:#5b4fb8;border-radius:99px;padding:9px 20px;margin-right:6px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}
+.botao:hover{background:#e3defb}
+.botao.verde{background:var(--menta-s);color:#23775d}.botao.verde:hover{background:#d6f1e7}
+.botao.rosa{background:var(--rosa-s);color:#a8476f}.botao.rosa:hover{background:#fbdfea}
+textarea{width:100%;min-height:100px;border:1px solid var(--linha);border-radius:16px;padding:12px 14px;font:inherit;color:var(--tinta);outline:0;background:#fff}
+.oculto{display:none!important}
+#semResultado{display:none}
+@media(max-width:760px){header{position:static}.wrap{flex-direction:column;align-items:stretch}nav{width:100%;position:static;flex-direction:row;flex-wrap:wrap;gap:6px}nav button{width:auto;background:rgba(255,255,255,.7)}nav .sos{margin-top:0}.card{padding:16px}}
+@media print{body{background:#fff}header,nav{display:none}section{display:block!important}.card{break-inside:avoid;box-shadow:none;border-color:var(--linha)}}
+
+.entrar{max-width:380px;margin:12vh auto;width:calc(100% - 28px)}
+.entrar input,.conta input{width:100%;padding:11px 16px;margin:6px 0;border:1px solid var(--linha);border-radius:99px;font:inherit;background:#fff;color:var(--tinta)}
+#sair{font-size:13px;padding:6px 14px}
+</style>
+</head>
+<body>
+
+<form class="card entrar" id="entrar">
+  <h2>Guia de passagem</h2>
+  <p>Entre com o seu e-mail e senha.</p>
+  <input id="email" type="email" autocomplete="username" placeholder="E-mail" required>
+  <input id="senha" type="password" autocomplete="current-password" placeholder="Senha" required>
+  <p><button class="botao" type="submit">Entrar</button></p>
+  <p id="erro" role="alert"></p>
+</form>
+
+<div id="app" class="oculto">
+<header>
+  <h1>Guia de passagem</h1>
+  <div class="barra"><i id="barra"></i></div>
+  <span id="pct"></span>
+  <span id="nuvem" role="status" style="font-size:13px"></span>
+  <input id="busca" type="search" placeholder="Procurar no guia...">
+  <button class="botao" id="sair" type="button">Sair</button>
+</header>
+<div class="wrap"><nav id="nav"></nav><main id="main"></main></div>
+</div>
+
+<script>
+const URL_BASE="https://jtzhxowmwhgnxkywakxj.supabase.co", CHAVE_PUB="sb_publishable_LA5PHzJ3AJwpzbcv5rFB_w_u4hCP9H-";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let sessao=null, eu=null, dados=null, marcadas={}, notas={}, soLeitura=false, relogio=null;
+const sujo={progresso:false,notas:false};
+
+async function api(caminho,{metodo="GET",corpo,prefer,renovou}={}){
+  const h={apikey:CHAVE_PUB,"Content-Type":"application/json"};
+  if(sessao)h.Authorization="Bearer "+sessao.access_token;
+  if(prefer)h.Prefer=prefer;
+  const r=await fetch(URL_BASE+caminho,{method:metodo,headers:h,body:corpo?JSON.stringify(corpo):undefined});
+  if(r.status===401&&sessao&&!renovou&&await renovar())return api(caminho,{metodo,corpo,prefer,renovou:true});
+  const t=await r.text();
+  if(!r.ok)throw Object.assign(new Error(t),{status:r.status});
+  return t?JSON.parse(t):null;
+}
+function guardar(s){sessao=s;try{s?sessionStorage.setItem("guia-sessao",JSON.stringify(s)):sessionStorage.removeItem("guia-sessao")}catch(e){}}
+async function renovar(){
+  const rt=sessao&&sessao.refresh_token;if(!rt)return false;
+  const r=await fetch(URL_BASE+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:CHAVE_PUB,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:rt})});
+  if(!r.ok)return false;guardar(await r.json());return true;
+}
+$("#entrar").onsubmit=async ev=>{
+  ev.preventDefault();$("#erro").textContent="Entrando...";
+  try{
+    guardar(null);
+    guardar(await api("/auth/v1/token?grant_type=password",{metodo:"POST",corpo:{email:$("#email").value.trim(),password:$("#senha").value}}));
+    $("#senha").value="";await carregar();
+  }catch(e){guardar(null);$("#erro").textContent=e.status===400?"E-mail ou senha incorretos.":e.message.startsWith("SEM_ACESSO")?"Seu login não tem acesso a este guia.":"Não consegui conectar. Tente de novo."}
+};
+
+async function carregar(){
+  const id=sessao.user.id;
+  const membros=await api("/rest/v1/handover_membros?select=user_id,nome,papel");
+  eu=membros.find(m=>m.user_id===id);if(!eu)throw new Error("SEM_ACESSO");
+  const conteudo=await api("/rest/v1/handover_conteudo?select=dados&id=eq.1");
+  if(!conteudo.length)throw new Error("SEM_CONTEUDO");
+  dados=conteudo[0].dados;
+  // gestor e autor acompanham (somente leitura) o progresso de quem esta aprendendo
+  // "demo" usa o guia como a aprendiz, mas nunca e o alvo do acompanhamento
+  soLeitura=["gestor","autor"].includes(eu.papel);
+  const alvo=soLeitura?membros.find(m=>m.papel==="aprendiz"):eu;
+  const p=alvo?await api("/rest/v1/handover_progresso?select=marcadas,atualizado_em&user_id=eq."+alvo.user_id):[];
+  marcadas=p.length?p[0].marcadas:{};
+  const n=await api("/rest/v1/handover_notas?select=notas&user_id=eq."+id);
+  notas=n.length?n[0].notas:{};
+  montar(alvo,p.length?p[0].atualizado_em:null);
+}
+const quando=iso=>new Date(iso).toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"});
+
+function montar(alvo,ultima){
+  $("#main").innerHTML='<div class="card oculto" id="semResultado">Nada encontrado.</div><div class="card oculto aviso" id="faixa"></div>'+dados.corpo.replace(/<div class="card" id="semResultado">.*?<\/div>/s,"");
+  if(soLeitura){
+    const f=$("#faixa");f.classList.remove("oculto");
+    f.textContent=alvo?"Modo acompanhamento: progresso de "+alvo.nome+". "+(ultima?"Última atualização em "+quando(ultima)+".":"Ainda sem marcações."):"Modo acompanhamento: ainda não há aprendiz cadastrada.";
+    ["#salvarBtn","#zerar"].forEach(s=>$(s)&&$(s).closest(".card").classList.add("oculto"));
+  }
+  $$("[data-lista]").forEach(div=>dados.tarefas[div.dataset.lista].forEach(([id,txt])=>{
+    const l=document.createElement("label");l.className="t";
+    const c=document.createElement("input");c.type="checkbox";c.dataset.id=id;c.disabled=soLeitura;
+    const s=document.createElement("span");s.textContent=txt;
+    if(soLeitura&&marcadas[id])s.textContent+=" (marcada em "+quando(marcadas[id])+")";
+    c.onchange=()=>{if(c.checked)marcadas[id]=new Date().toISOString();else delete marcadas[id];mudou("progresso");atualizar()};
+    l.append(c,s);div.append(l);
+  }));
+  const nav=$("#nav");nav.innerHTML="";
+  $$("section").forEach(sec=>{
+    const b=document.createElement("button");b.dataset.alvo=sec.id;if(sec.id==="sos")b.className="sos";
+    const a=document.createElement("span");a.textContent=sec.dataset.t;b.append(a,document.createElement("small"));
+    b.onclick=()=>{$("#busca").value="";filtrar();abrir(sec.id)};nav.append(b);
+  });
+  $$("textarea[data-nota]").forEach(t=>{t.value=notas[t.dataset.nota]||"";t.oninput=()=>{notas[t.dataset.nota]=t.value;mudou("notas")}});
+  ligarBotoes();
+  $("#entrar").classList.add("oculto");$("#app").classList.remove("oculto");$("#erro").textContent="";
+  abrir(soLeitura?"pronta":"inicio");atualizar();
+}
+
+function mudou(oque){sujo[oque]=true;$("#nuvem").textContent="Salvando...";clearTimeout(relogio);relogio=setTimeout(enviar,700)}
+let fila=Promise.resolve(true);
+function enviar(){clearTimeout(relogio);return fila=fila.then(async()=>{
+  for(const [oque,tabela,campo] of [["progresso","handover_progresso","marcadas"],["notas","handover_notas","notas"]]){
+    if(!sujo[oque])continue;sujo[oque]=false;
+    try{await api("/rest/v1/"+tabela+"?on_conflict=user_id",{metodo:"POST",prefer:"resolution=merge-duplicates,return=minimal",corpo:{user_id:eu.user_id,[campo]:oque==="notas"?notas:marcadas}})}
+    catch(e){sujo[oque]=true;$("#nuvem").textContent="⚠️ Não salvo. Clique em Salvar para tentar de novo.";return false}
+  }
+  $("#nuvem").textContent="Salvo na nuvem ✅";return true;
+})}
+window.addEventListener("beforeunload",e=>{if(sujo.progresso||sujo.notas){e.preventDefault();e.returnValue=""}});
+
+function ligarBotoes(){
+  const z=$("#zerar"),c=$("#cancelar"),m=$("#msgEvo");
+  const desarmar=()=>{delete z.dataset.armado;z.textContent="↺ Reiniciar";c.classList.add("oculto")};
+  $("#salvarBtn").onclick=async()=>{desarmar();if(!soLeitura)sujo.progresso=true;m.textContent=await enviar()?"Salvo ✅":"Não consegui salvar. Confira a internet."};
+  z.onclick=async()=>{
+    if(!z.dataset.armado){z.dataset.armado="1";z.textContent="Sim, apagar tudo";c.classList.remove("oculto");m.textContent="Isso apaga todas as marcações e as suas anotações. Confirma?";return}
+    marcadas={};notas={};$$("textarea[data-nota]").forEach(t=>t.value="");sujo.progresso=sujo.notas=true;desarmar();atualizar();
+    m.textContent=await enviar()?"Tudo zerado.":"Zerado na tela, mas ainda não salvo.";
+  };
+  c.onclick=()=>{desarmar();m.textContent="Nada foi apagado."};
+  // cada pessoa troca a senha provisoria no primeiro acesso (aparece tambem no modo acompanhamento)
+  const card=document.createElement("div");card.className="card conta";
+  card.innerHTML='<h3>Minha senha</h3><p>No primeiro acesso, troque a senha provisória.</p><input id="novaSenha" type="password" autocomplete="new-password" placeholder="Nova senha (mínimo 8 caracteres)"><button class="botao" id="trocar" type="button">Trocar senha</button><p id="msgSenha" role="status"></p>';
+  $("#inicio").append(card);
+  $("#trocar").onclick=async()=>{
+    const v=$("#novaSenha").value,s=$("#msgSenha");
+    if(v.length<8){s.textContent="Use pelo menos 8 caracteres.";return}
+    try{await api("/auth/v1/user",{metodo:"PUT",corpo:{password:v}});$("#novaSenha").value="";s.textContent="Senha trocada ✅"}
+    catch(e){s.textContent="Não consegui trocar. Tente uma senha diferente e mais forte."}
+  };
+}
+function abrir(id){$$("section").forEach(s=>s.classList.toggle("on",s.id===id));$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.alvo===id));window.scrollTo(0,0)}
+function atualizar(){
+  const T=dados.tarefas;
+  $$("input[data-id]").forEach(c=>c.checked=!!marcadas[c.dataset.id]);
+  Object.keys(T).forEach(k=>{const b=$('nav button[data-alvo="'+k+'"] small');if(b)b.textContent=T[k].filter(t=>marcadas[t[0]]).length+"/"+T[k].length});
+  const dias=[...T.d1,...T.d2,...T.d3];
+  const p=Math.round(100*dias.filter(t=>marcadas[t[0]]).length/dias.length);
+  $("#barra").style.width=p+"%";$("#pct").textContent=p+"% dos 3 dias";
+  $("#quadro").innerHTML=dados.quadro.map(([nome,...niveis])=>{
+    const feito=niveis.map(ids=>ids?ids.every(i=>marcadas[i]):null);
+    const ultimo=niveis.map((v,i)=>v?i:-1).filter(i=>i>=0).pop();
+    const sit=feito[ultimo]?(ultimo===2?"Pronta ✅":"Treinada; acompanhar a 1ª vez"):feito.some(x=>x)?"Em andamento":"Não começou";
+    return "<tr><td>"+nome+"</td>"+feito.map(x=>"<td>"+(x===null?"<small>no 1º ciclo real</small>":'<span class="selo'+(x?" ok":"")+'">✓</span>')+"</td>").join("")+'<td class="status">'+sit+"</td></tr>";
+  }).join("");
+  const falta=dias.filter(t=>!marcadas[t[0]]);const ul=$("#faltam");ul.innerHTML="";
+  (falta.length?falta.map(t=>t[1]):["Tudo marcado. 🎉"]).forEach(t=>{const li=document.createElement("li");li.textContent=t;ul.append(li)});
+}
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+function filtrar(){
+  const q=norm($("#busca").value.trim());document.body.classList.toggle("buscando",!!q);let achou=0;
+  $$("section .card").forEach(c=>{
+    if(soLeitura&&c.querySelector("#salvarBtn"))return;
+    const ok=!q||norm(c.closest("section").dataset.t+" "+c.textContent).includes(q);
+    c.classList.toggle("oculto",!ok);if(ok)achou++;
+    c.querySelectorAll("details").forEach(d=>d.open=!!q&&ok&&norm(d.textContent).includes(q));
+  });
+  $$("section").forEach(s=>s.classList.toggle("oculto",!!q&&!s.querySelector(".card:not(.oculto)")));
+  $("#semResultado").classList.toggle("oculto",!(q&&!achou));
+}
+$("#busca").oninput=filtrar;
+$("#sair").onclick=async()=>{
+  if(!await enviar())return;
+  try{await api("/auth/v1/logout",{metodo:"POST"})}catch(e){}
+  guardar(null);location.reload();
+};
+(async()=>{
+  if(!URL_BASE){$("#erro").textContent="Página ainda não conectada ao banco.";return}
+  try{const s=JSON.parse(sessionStorage.getItem("guia-sessao"));if(s){sessao=s;await carregar()}}catch(e){guardar(null)}
+})();
+</script>
+</body>
+</html>
