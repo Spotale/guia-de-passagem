@@ -58,6 +58,10 @@ summary::marker{color:var(--lilas)}
 code{background:var(--lilas-s);color:#524799;border-radius:8px;padding:2px 7px;font-size:12.5px;word-break:break-word}
 .botao{border:0;background:var(--lilas-s);color:#5b4fb8;border-radius:99px;padding:9px 20px;margin-right:6px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}
 .botao:hover{background:#e3defb}
+.contato{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin-top:4px;font-weight:400}
+.contato>span{word-break:break-all}
+.copiar{border:0;background:var(--lilas-s);color:#5b4fb8;border-radius:99px;padding:1px 10px;cursor:pointer;font:inherit;font-size:11.5px;font-weight:600}
+.copiar:hover{background:#e3defb}.copiar.ok{background:var(--menta-s);color:#23775d}
 .boasvindas{background:linear-gradient(135deg,#f3f0ff,#fdf0f6 55%,#eefaf5)}
 .atalho{display:block;text-decoration:none;color:var(--tinta);background:#f8f7fe;border-radius:16px;padding:12px 16px;margin:8px 0;transition:background .2s,transform .2s}
 .atalho:hover{background:var(--lilas-s);transform:translateY(-1px)}
@@ -309,6 +313,16 @@ $("#sair").onclick=async()=>{
   if(!URL_BASE){$("#erro").textContent="Página ainda não conectada ao banco.";return}
   try{const s=JSON.parse(sessionStorage.getItem("guia-sessao"));if(s){sessao=s;await carregar()}}catch(e){guardar(null)}
 })();
+// botoes "Copiar" de telefone e e-mail
+document.addEventListener("click",async e=>{
+  const b=e.target.closest("[data-copiar]");if(!b)return;
+  e.preventDefault();
+  const v=b.dataset.copiar;let ok=false;
+  try{await navigator.clipboard.writeText(v);ok=true}
+  catch(_){const t=document.createElement("textarea");t.value=v;document.body.append(t);t.select();try{ok=document.execCommand("copy")}catch(__){}t.remove()}
+  b.textContent=ok?"Copiado ✓":"Não copiou";b.classList.toggle("ok",ok);
+  clearTimeout(b._volta);b._volta=setTimeout(()=>{b.textContent="Copiar";b.classList.remove("ok")},1600);
+});
 </script>
 </body>
 </html>
