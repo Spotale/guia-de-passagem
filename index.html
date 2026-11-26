@@ -58,6 +58,9 @@ summary::marker{color:var(--lilas)}
 code{background:var(--lilas-s);color:#524799;border-radius:8px;padding:2px 7px;font-size:12.5px;word-break:break-word}
 .botao{border:0;background:var(--lilas-s);color:#5b4fb8;border-radius:99px;padding:9px 20px;margin-right:6px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}
 .botao:hover{background:#e3defb}
+.atalho{display:block;text-decoration:none;color:var(--tinta);background:#f8f7fe;border-radius:16px;padding:12px 16px;margin:8px 0;transition:background .2s,transform .2s}
+.atalho:hover{background:var(--lilas-s);transform:translateY(-1px)}
+.atalho b{color:#5b4fb8;display:block}.atalho span{font-size:13px;color:var(--sub)}
 .botao.verde{background:var(--menta-s);color:#23775d}.botao.verde:hover{background:#d6f1e7}
 .botao.rosa{background:var(--rosa-s);color:#a8476f}.botao.rosa:hover{background:#fbdfea}
 textarea{width:100%;min-height:100px;border:1px solid var(--linha);border-radius:16px;padding:12px 14px;font:inherit;color:var(--tinta);outline:0;background:#fff}
@@ -69,6 +72,8 @@ textarea{width:100%;min-height:100px;border:1px solid var(--linha);border-radius
 .entrar{max-width:380px;margin:12vh auto;width:calc(100% - 28px)}
 .entrar input,.conta input{width:100%;padding:11px 16px;margin:6px 0;border:1px solid var(--linha);border-radius:99px;font:inherit;background:#fff;color:var(--tinta)}
 #sair{font-size:13px;padding:6px 14px}
+.linha-pend{display:flex;gap:8px;align-items:flex-start;margin:8px 0}.linha-pend textarea{min-height:64px}.linha-pend .botao{padding:6px 12px;font-size:13px;margin:0}
+[data-ref]{font-size:12px;font-weight:600;border-radius:99px;padding:1px 9px;margin-left:4px;background:#f1eff9;color:var(--sub);white-space:nowrap}[data-ref].feito{background:var(--menta-s);color:#23775d}
 </style>
 </head>
 <body>
@@ -88,6 +93,7 @@ textarea{width:100%;min-height:100px;border:1px solid var(--linha);border-radius
   <div class="barra"><i id="barra"></i></div>
   <span id="pct"></span>
   <span id="nuvem" role="status" style="font-size:13px"></span>
+  <button class="botao verde" id="salvarBtn" type="button">💾 Salvar</button>
   <input id="busca" type="search" placeholder="Procurar no guia...">
   <button class="botao" id="sair" type="button">Sair</button>
 </header>
@@ -132,6 +138,11 @@ async function carregar(){
   const conteudo=await api("/rest/v1/handover_conteudo?select=dados&id=eq.1");
   if(!conteudo.length)throw new Error("SEM_CONTEUDO");
   dados=conteudo[0].dados;
+  const pend=await api("/rest/v1/handover_pendencias?select=lista&id=eq.1");
+  if(pend.length)dados.tarefas.pend=pend[0].lista;
+  // o banco so devolve o roteiro para o perfil autor
+  const mentor=eu.papel==="autor"?await api("/rest/v1/handover_mentor?select=corpo&id=eq.1"):[];
+  dados.mentor=mentor.length?mentor[0].corpo:"";
   // gestor e autor acompanham (somente leitura) o progresso de quem esta aprendendo
   // "demo" usa o guia como a aprendiz, mas nunca e o alvo do acompanhamento
   soLeitura=["gestor","autor"].includes(eu.papel);
@@ -146,29 +157,70 @@ const quando=iso=>new Date(iso).toLocaleString("pt-BR",{day:"2-digit",month:"2-d
 
 function montar(alvo,ultima){
   $("#main").innerHTML='<div class="card oculto" id="semResultado">Nada encontrado.</div><div class="card oculto aviso" id="faixa"></div>'+dados.corpo.replace(/<div class="card" id="semResultado">.*?<\/div>/s,"");
+  if(dados.mentor)$("#inicio").insertAdjacentHTML("afterend",dados.mentor);
   if(soLeitura){
     const f=$("#faixa");f.classList.remove("oculto");
     f.textContent=alvo?"Modo acompanhamento: progresso de "+alvo.nome+". "+(ultima?"Última atualização em "+quando(ultima)+".":"Ainda sem marcações."):"Modo acompanhamento: ainda não há aprendiz cadastrada.";
-    ["#salvarBtn","#zerar"].forEach(s=>$(s)&&$(s).closest(".card").classList.add("oculto"));
+    $("#zerar")&&$("#zerar").closest(".card").classList.add("oculto");
   }
-  $$("[data-lista]").forEach(div=>dados.tarefas[div.dataset.lista].forEach(([id,txt])=>{
+  $("#salvarBtn").classList.toggle("oculto",soLeitura);
+  $$("[data-lista]").forEach(desenharLista);
+  if(eu.papel==="autor")editorPendencias();
+  const nav=$("#nav");nav.innerHTML="";
+  $$("section").forEach(sec=>{
+    const b=document.createElement("button");b.dataset.alvo=sec.id;if(sec.id==="sos")b.className="sos";
+    const a=document.createElement("span");a.textContent=sec.dataset.t;b.append(a,document.createElement("small"));
+    b.onclick=()=>{$("#busca").value="";filtrar();abrir(sec.id);if(sec.id==="pend"&&eu.papel!=="autor")recarregarPendencias()};nav.append(b);
+  });
+  $$("textarea[data-nota]").forEach(t=>{t.value=notas[t.dataset.nota]||"";t.oninput=()=>{notas[t.dataset.nota]=t.value;mudou("notas")}});
+  ligarBotoes();
+  $("#entrar").classList.add("oculto");$("#app").classList.remove("oculto");$("#erro").textContent="";
+  abrir(dados.mentor?"mentor":soLeitura?"pronta":"inicio");atualizar();
+}
+
+function desenharLista(div){
+  div.innerHTML="";
+  dados.tarefas[div.dataset.lista].forEach(([id,txt])=>{
     const l=document.createElement("label");l.className="t";
     const c=document.createElement("input");c.type="checkbox";c.dataset.id=id;c.disabled=soLeitura;
     const s=document.createElement("span");s.textContent=txt;
     if(soLeitura&&marcadas[id])s.textContent+=" (marcada em "+quando(marcadas[id])+")";
     c.onchange=()=>{if(c.checked)marcadas[id]=new Date().toISOString();else delete marcadas[id];mudou("progresso");atualizar()};
     l.append(c,s);div.append(l);
-  }));
-  const nav=$("#nav");nav.innerHTML="";
-  $$("section").forEach(sec=>{
-    const b=document.createElement("button");b.dataset.alvo=sec.id;if(sec.id==="sos")b.className="sos";
-    const a=document.createElement("span");a.textContent=sec.dataset.t;b.append(a,document.createElement("small"));
-    b.onclick=()=>{$("#busca").value="";filtrar();abrir(sec.id)};nav.append(b);
   });
-  $$("textarea[data-nota]").forEach(t=>{t.value=notas[t.dataset.nota]||"";t.oninput=()=>{notas[t.dataset.nota]=t.value;mudou("notas")}});
-  ligarBotoes();
-  $("#entrar").classList.add("oculto");$("#app").classList.remove("oculto");$("#erro").textContent="";
-  abrir(soLeitura?"pronta":"inicio");atualizar();
+}
+
+// pendencias: so o autor edita; os demais leem a versao mais nova ao abrir a tela
+function editorPendencias(){
+  const card=document.createElement("div");card.className="card";
+  card.innerHTML='<h3>✏️ Editar pendências</h3><p>Só você vê este editor. O que for publicado aparece para quem está aprendendo quando abrir esta tela. Corrigir o texto mantém a marcação; para um assunto diferente, crie uma pendência nova.</p><div id="linhas"></div><button class="botao" id="maisPend" type="button">+ Nova pendência</button><button class="botao verde" id="publicarPend" type="button">Publicar pendências</button><button class="botao" id="descartarPend" type="button">Descartar mudanças</button><p id="msgPend" role="status"></p>';
+  $("#pend").append(card);
+  const linhas=$("#linhas");
+  const linha=(id,txt)=>{
+    const d=document.createElement("div");d.className="linha-pend";d.dataset.pid=id;
+    const t=document.createElement("textarea");t.value=txt;
+    const x=document.createElement("button");x.type="button";x.className="botao rosa";x.textContent="Remover";x.onclick=()=>{d.remove();$("#msgPend").textContent="Removida do rascunho. Falta publicar."};
+    d.append(t,x);linhas.append(d);return t;
+  };
+  const preencher=()=>{linhas.innerHTML="";dados.tarefas.pend.forEach(([i,t])=>linha(i,t))};
+  preencher();
+  $("#maisPend").onclick=()=>linha("p"+Date.now().toString(36),"").focus();
+  $("#descartarPend").onclick=()=>{preencher();$("#msgPend").textContent="Rascunho descartado."};
+  $("#publicarPend").onclick=async()=>{
+    const lista=[...linhas.children].map(d=>[d.dataset.pid,d.querySelector("textarea").value.trim()]).filter(x=>x[1]);
+    $("#msgPend").textContent="Publicando...";
+    try{
+      const r=await api("/rest/v1/handover_pendencias?id=eq.1",{metodo:"PATCH",prefer:"return=representation",corpo:{lista}});
+      if(!r||!r.length)throw new Error("nada mudou");
+      dados.tarefas.pend=lista;desenharLista($('[data-lista="pend"]'));preencher();atualizar();$("#msgPend").textContent="Pendências publicadas ✅";
+    }catch(e){$("#msgPend").textContent="⚠️ Não publiquei. Seu texto continua aqui; confira a internet e tente de novo."}
+  };
+}
+async function recarregarPendencias(){
+  try{
+    const r=await api("/rest/v1/handover_pendencias?select=lista&id=eq.1");
+    if(r.length){dados.tarefas.pend=r[0].lista;desenharLista($('[data-lista="pend"]'));atualizar()}
+  }catch(e){}
 }
 
 function mudou(oque){sujo[oque]=true;$("#nuvem").textContent="Salvando...";clearTimeout(relogio);relogio=setTimeout(enviar,700)}
@@ -186,7 +238,7 @@ window.addEventListener("beforeunload",e=>{if(sujo.progresso||sujo.notas){e.prev
 function ligarBotoes(){
   const z=$("#zerar"),c=$("#cancelar"),m=$("#msgEvo");
   const desarmar=()=>{delete z.dataset.armado;z.textContent="↺ Reiniciar";c.classList.add("oculto")};
-  $("#salvarBtn").onclick=async()=>{desarmar();if(!soLeitura)sujo.progresso=true;m.textContent=await enviar()?"Salvo ✅":"Não consegui salvar. Confira a internet."};
+  $("#salvarBtn").onclick=async()=>{desarmar();if(soLeitura)return;sujo.progresso=true;$("#nuvem").textContent="Salvando...";await enviar()};
   z.onclick=async()=>{
     if(!z.dataset.armado){z.dataset.armado="1";z.textContent="Sim, apagar tudo";c.classList.remove("oculto");m.textContent="Isso apaga todas as marcações e as suas anotações. Confirma?";return}
     marcadas={};notas={};$$("textarea[data-nota]").forEach(t=>t.value="");sujo.progresso=sujo.notas=true;desarmar();atualizar();
@@ -208,6 +260,7 @@ function abrir(id){$$("section").forEach(s=>s.classList.toggle("on",s.id===id));
 function atualizar(){
   const T=dados.tarefas;
   $$("input[data-id]").forEach(c=>c.checked=!!marcadas[c.dataset.id]);
+  $$("[data-ref]").forEach(e=>{const ok=!!marcadas[e.dataset.ref];e.classList.toggle("feito",ok);e.textContent=ok?"✓ ela marcou":"falta marcar"});
   Object.keys(T).forEach(k=>{const b=$('nav button[data-alvo="'+k+'"] small');if(b)b.textContent=T[k].filter(t=>marcadas[t[0]]).length+"/"+T[k].length});
   const dias=[...T.d1,...T.d2,...T.d3];
   const p=Math.round(100*dias.filter(t=>marcadas[t[0]]).length/dias.length);
@@ -225,7 +278,7 @@ const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 function filtrar(){
   const q=norm($("#busca").value.trim());document.body.classList.toggle("buscando",!!q);let achou=0;
   $$("section .card").forEach(c=>{
-    if(soLeitura&&c.querySelector("#salvarBtn"))return;
+    if(soLeitura&&c.querySelector("#zerar"))return;
     const ok=!q||norm(c.closest("section").dataset.t+" "+c.textContent).includes(q);
     c.classList.toggle("oculto",!ok);if(ok)achou++;
     c.querySelectorAll("details").forEach(d=>d.open=!!q&&ok&&norm(d.textContent).includes(q));
