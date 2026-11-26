@@ -58,6 +58,7 @@ summary::marker{color:var(--lilas)}
 code{background:var(--lilas-s);color:#524799;border-radius:8px;padding:2px 7px;font-size:12.5px;word-break:break-word}
 .botao{border:0;background:var(--lilas-s);color:#5b4fb8;border-radius:99px;padding:9px 20px;margin-right:6px;cursor:pointer;font:inherit;font-size:14px;font-weight:600}
 .botao:hover{background:#e3defb}
+.boasvindas{background:linear-gradient(135deg,#f3f0ff,#fdf0f6 55%,#eefaf5)}
 .atalho{display:block;text-decoration:none;color:var(--tinta);background:#f8f7fe;border-radius:16px;padding:12px 16px;margin:8px 0;transition:background .2s,transform .2s}
 .atalho:hover{background:var(--lilas-s);transform:translateY(-1px)}
 .atalho b{color:#5b4fb8;display:block}.atalho span{font-size:13px;color:var(--sub)}
@@ -173,6 +174,7 @@ function montar(alvo,ultima){
     b.onclick=()=>{$("#busca").value="";filtrar();abrir(sec.id);if(sec.id==="pend"&&eu.papel!=="autor")recarregarPendencias()};nav.append(b);
   });
   $$("textarea[data-nota]").forEach(t=>{t.value=notas[t.dataset.nota]||"";t.oninput=()=>{notas[t.dataset.nota]=t.value;mudou("notas")}});
+  ligarMinhaLista();
   ligarBotoes();
   $("#entrar").classList.add("oculto");$("#app").classList.remove("oculto");$("#erro").textContent="";
   abrir(dados.mentor?"mentor":soLeitura?"pronta":"inicio");atualizar();
@@ -221,6 +223,17 @@ async function recarregarPendencias(){
     const r=await api("/rest/v1/handover_pendencias?select=lista&id=eq.1");
     if(r.length){dados.tarefas.pend=r[0].lista;desenharLista($('[data-lista="pend"]'));atualizar()}
   }catch(e){}
+}
+
+// tarefas do mentor: ficam em handover_notas, que so a propria pessoa le
+function ligarMinhaLista(){
+  const caixas=$$("input[data-minha]");if(!caixas.length)return;
+  const contar=()=>{const c=$("[data-contador]");if(c)c.textContent="("+caixas.filter(x=>x.checked).length+"/"+caixas.length+")"};
+  caixas.forEach(c=>{
+    c.checked=!!(notas._minhas||{})[c.dataset.minha];
+    c.onchange=()=>{const m=notas._minhas||(notas._minhas={});if(c.checked)m[c.dataset.minha]=new Date().toISOString();else delete m[c.dataset.minha];contar();mudou("notas")};
+  });
+  contar();
 }
 
 function mudou(oque){sujo[oque]=true;$("#nuvem").textContent="Salvando...";clearTimeout(relogio);relogio=setTimeout(enviar,700)}
